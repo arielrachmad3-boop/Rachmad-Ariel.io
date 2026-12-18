@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Rachmad Ariel Widyanto — Teknologi, Investasi & Trading</title>
+<meta name="description" content="Catatan belajar Rachmad Ariel Widyanto: sumber berita investasi real-time, pengertian trading, materi dasar, dan manajemen risiko." />
+<meta name="theme-color" content="#2f8f5b" />
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📈</text></svg>" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#f3f7f2; --card:#ffffff; --ink:#1f2937; --muted:#5f7086;
+    --green:#2f8f5b; --green-dark:#247048; --green-soft:#e3f3e9;
+    --blue:#2563c4; --blue-soft:#e5eefc;
+    --orange:#e07b2a; --orange-soft:#fdeedb;
+    --line:#e2e9df; --shadow:0 12px 32px rgba(31,41,55,.09);
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{font-family:"Plus Jakarta Sans",system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:linear-gradient(180deg,#f3f7f2 0%,#edf4fc 100%);color:var(--ink);line-height:1.6}
+  a{text-decoration:none;color:inherit}
+  img{max-width:100%}
+  .wrap{max-width:960px;margin:0 auto;padding:0 20px;position:relative;z-index:1}
+
+  .nav{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  .nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+  .brand{font-weight:800;font-size:1.2rem;color:var(--green)}
+  .brand span{color:var(--orange)}
+  .menu{display:flex;gap:20px;align-items:center}
+  .menu a{font-size:.9rem;font-weight:600;color:var(--muted)}
+  .menu a:hover{color:var(--green)}
+  .burger{display:none;background:none;border:0;font-size:1.5rem;color:var(--ink);cursor:pointer}
+
+  .view{display:none}
+  .view.active{display:block}
+
+  .hero{position:relative;overflow:hidden;padding:72px 0 56px;text-align:center;background:linear-gradient(155deg,#e1f4e8 0%,#e6f0fd 52%,#fdeedb 100%);border-radius:0 0 34px 34px}
+  .hero::before{content:"";position:absolute;inset:0;background:radial-gradient(280px 160px at 18% 12%,rgba(47,143,91,.16),transparent 70%),radial-gradient(300px 180px at 85% 30%,rgba(37,99,196,.14),transparent 70%);pointer-events:none}
+  .avatar{width:112px;height:112px;border-radius:50%;margin:0 auto 20px;background:linear-gradient(135deg,var(--green),var(--blue));color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:2.2rem;box-shadow:0 14px 30px rgba(37,99,196,.22);border:4px solid #fff}
+  .hello{color:var(--green-dark);font-weight:700;font-size:.95rem;letter-spacing:.08em;text-transform:uppercase}
+  .hero h1{font-size:2.1rem;line-height:1.25;margin:8px 0 12px}
+  .tagline{max-width:640px;margin:0 auto 26px;color:var(--muted)}
+  .cta{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+  .btn{padding:12px 22px;border-radius:12px;font-weight:700;font-size:.95rem;display:inline-flex;align-items:center;justify-content:center;gap:8px;cursor:pointer}
+  .btn-primary{background:var(--green);color:#fff;box-shadow:0 8px 18px rgba(47,143,91,.22)}
+  .btn-primary:hover{filter:brightness(.96)}
+  .btn-ghost{background:var(--blue-soft);border:1px solid #cfe0fb;color:var(--blue)}
+  .btn-orange{background:var(--orange-soft);border:1px solid #f6d9b8;color:var(--orange)}
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:38px}
+  .stat{display:block;background:var(--card);border:1px solid var(--line);border-top:4px solid var(--green);border-radius:14px;padding:16px;text-align:left;box-shadow:var(--shadow)}
+  .stat:nth-child(2){border-top-color:var(--blue)}
+  .stat:nth-child(3){border-top-color:var(--orange)}
+  .stat b{display:block;font-size:1.05rem}
+  .stat span{font-size:.82rem;color:var(--muted)}
+
+  section{padding:52px 0}
+  .sec-title{font-size:1.5rem;font-weight:800;margin-bottom:6px}
+  .sec-title::before{content:"";display:inline-block;width:26px;height:4px;border-radius:4px;background:var(--green);margin-right:10px;vertical-align:middle}
+  .sec-sub{color:var(--muted);font-size:.92rem;margin-bottom:26px}
+  .grid{display:grid;gap:16px}
+  .grid-3{grid-template-columns:repeat(3,1fr)}
+  .grid-2{grid-template-columns:repeat(2,1fr)}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:var(--shadow)}
+  .card-link{display:block;color:inherit;transition:transform .15s ease,box-shadow .15s ease}
+  .card-link:hover{transform:translateY(-3px);box-shadow:0 16px 36px rgba(31,41,55,.13)}
+  .card .icon{font-size:1.6rem}
+  .card h3{font-size:1rem;margin:10px 0 6px}
+  .card p{font-size:.88rem;color:var(--muted)}
+  .card .mini{margin-top:12px;font-size:.82rem;font-weight:700;color:var(--green)}
+  .tag{display:inline-block;font-size:.78rem;font-weight:600;padding:4px 10px;border-radius:999px;margin:6px 6px 0 0}
+  .tag-g{background:var(--green-soft);color:var(--green)}
+  .tag-b{background:var(--blue-soft);color:var(--blue)}
+  .tag-o{background:var(--orange-soft);color:var(--orange)}
+  .note{margin-top:16px;font-size:.83rem;color:var(--muted);background:var(--orange-soft);border:1px solid #f6d9b8;border-radius:12px;padding:12px 14px}
+
+  #tentang{background:#ffffff}
+  #minat{background:#f1f8f3}
+  #tujuan{background:#eef4fd}
+  #kontak{background:#ffffff}
+  #minat .card:nth-child(1){border-top:3px solid var(--blue)}
+  #minat .card:nth-child(2){border-top:3px solid var(--green)}
+  #minat .card:nth-child(3){border-top:3px solid var(--orange)}
+
+  .about-row{display:grid;grid-template-columns:1.4fr 1fr;gap:18px;align-items:start}
+  .info-list{list-style:none}
+  .info-list li{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px dashed var(--line);font-size:.92rem}
+  .info-list li b{font-weight:600}
+  .info-list li span{color:var(--muted);text-align:right}
+
+  .goal li{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:1px dashed var(--line)}
+  .goal li:last-child{border-bottom:0}
+  .goal .check{color:var(--green);font-weight:800}
+  .goal b{display:block;font-size:.95rem}
+  .goal small{color:var(--muted)}
+
+  .contact-card{text-align:center;padding:30px 22px;background:linear-gradient(135deg,#ffffff 0%,#e9f5ee 100%)}
+  .contact-links{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:18px}
+  footer{margin-top:24px;border-radius:24px 24px 0 0;background:#173b2a;color:#d9e8df;padding:26px 0;text-align:center;font-size:.85rem}
+
+  /* Subpage */
+  .subhero{padding:48px 0 18px}
+  .subhero h1{font-size:1.9rem;line-height:1.3;margin:10px 0 12px}
+  .resource-card{height:100%}
+  .resource-card .btn{margin-top:14px;width:100%}
+  .material-card h3{margin-top:0}
+  .material-card ul{margin:10px 0 0 18px;color:var(--muted);font-size:.88rem}
+  .material-card li{margin:6px 0}
+  .rowline{display:flex;gap:10px;justify-content:space-between;padding:10px 0;border-bottom:1px dashed var(--line);font-size:.9rem}
+  .rowline b{min-width:130px}
+  .rowline span{color:var(--muted);text-align:right}
+  .steps{counter-reset:langkah}
+  .step{position:relative;padding:14px 14px 14px 54px;border-bottom:1px dashed var(--line)}
+  .step:last-child{border-bottom:0}
+  .step::before{counter-increment:langkah;content:counter(langkah);position:absolute;left:16px;top:16px;width:26px;height:26px;border-radius:50%;background:var(--green);color:#fff;display:flex;align-items:center;justify-content:center;font-size:.8rem;font-weight:800}
+  .step b{display:block}
+  .step small{color:var(--muted)}
+  .pill-grid{display:flex;flex-wrap:wrap;gap:8px}
+
+  @media(max-width:820px){
+    .grid-3,.grid-2{grid-template-columns:1fr}
+    .about-row{grid-template-columns:1fr}
+  }
+  @media(max-width:600px){
+    .burger{display:block}
+    .menu{position:absolute;top:64px;left:0;right:0;background:#fff;flex-direction:column;gap:0;border-bottom:1px solid var(--line);display:none}
+    .menu.open{display:flex}
+    .menu a{padding:14px 20px;width:100%}
+    .stats{grid-template-columns:1fr}
+    .hero h1{font-size:1.6rem}
+    .rowline{flex-direction:column;gap:2px}
+    .rowline span{text-align:left}
+  }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#/beranda">Ariel<span>.</span></a>
+    <button class="burger" id="burger" aria-label="Buka menu">☰</button>
+    <nav class="menu" id="menu">
+      <a href="#/beranda">Beranda</a>
+      <a href="#/investasi">Investasi Real-Time</a>
+      <a href="#/trading">Materi Trading</a>
+      <a href="#kontak">Kontak</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <!-- ============ VIEW: BERANDA ============ -->
+  <div class="view active" id="view-beranda">
+    <section id="beranda" class="hero">
+      <div class="wrap">
+        <div class="avatar">AW</div>
+        <p class="hello">Halo, saya</p>
+        <h1>Rachmad Ariel Widyanto</h1>
+        <p class="tagline">
+          Pemula yang belajar teknologi, investasi, dan trading dari dasar.
+          Fokus pada risiko kecil, catatan yang konsisten, dan keputusan yang tidak terburu-buru.
+        </p>
+        <div class="cta">
+          <a class="btn btn-primary" href="#/investasi">Buka Berita Investasi Real-Time</a>
+          <a class="btn btn-ghost" href="#/trading">Pelajari Materi Trading</a>
+        </div>
+        <div class="stats">
+          <a class="stat card-link" href="#/investasi"><b>Teknologi &amp; Riset</b><span>Aplikasi, gadget, dan alat memantau pasar</span></a>
+          <a class="stat card-link" href="#/investasi"><b>Investasi Bertahap</b><span>Alokasi kecil, konsisten, dana darurat lebih dulu</span></a>
+          <a class="stat card-link" href="#/trading"><b>Trading Pemula</b><span>Pengertian, analisa dasar, dan aturan risiko</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section id="tentang">
+      <div class="wrap">
+        <h2 class="sec-title">Tentang Saya</h2>
+        <p class="sec-sub">Apa yang sedang saya pelajari dan bagaimana saya menjalaninya.</p>
+        <div class="about-row">
+          <div class="card">
+            <h3 style="margin-top:0">Profil Singkat</h3>
+            <p>
+              Saya mempelajari teknologi, investasi, dan trading dari nol. Fokus utama saya adalah memahami cara kerja aset,
+              manajemen risiko, dan menyusun alokasi dana kecil secara konsisten, bukan mengejar keuntungan instan.
+              Prinsip saya: pelajari dulu, mulai kecil, catat setiap kesalahan, dan hindari pinjaman serta leverage.
+            </p>
+            <div style="margin-top:12px">
+              <span class="tag tag-b">Teknologi</span>
+              <span class="tag tag-g">Investasi Pemula</span>
+              <span class="tag tag-o">Trading &amp; Risiko</span>
+              <span class="tag tag-b">Analisa Sederhana</span>
+            </div>
+          </div>
+          <div class="card">
+            <h3 style="margin-top:0">Data Singkat</h3>
+            <ul class="info-list">
+              <li><b>Nama</b><span>Rachmad Ariel W.</span></li>
+              <li><b>Pendidikan</b><span>SMA Kelas XI</span></li>
+              <li><b>Domisili</b><span>Indonesia</span></li>
+              <li><b>Bahasa</b><span>Indonesia</span></li>
+              <li><b>Fokus</b><span>Teknologi, investasi, trading</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="minat">
+      <div class="wrap">
+        <h2 class="sec-title">Fokus Saya</h2>
+        <p class="sec-sub">Tekuk kartu untuk membuka bagian yang relevan.</p>
+        <div class="grid grid-3">
+          <a class="card card-link" href="#/investasi">
+            <div class="icon">💻</div>
+            <h3>Teknologi &amp; Riset Pasar</h3>
+            <p>Alat untuk membaca grafik, berita, dan data pasar secara sederhana.</p>
+            <div class="mini">Buka sumber real-time →</div>
+          </a>
+          <a class="card card-link" href="#/investasi">
+            <div class="icon">📈</div>
+            <h3>Investasi Pemula</h3>
+            <p>Alokasi dana kecil, dana darurat, dan instrumen jangka panjang dengan risiko jelas.</p>
+            <div class="mini">Lihat berita &amp; data pasar →</div>
+          </a>
+          <a class="card card-link" href="#/trading">
+            <div class="icon">📊</div>
+            <h3>Trading &amp; Analisa Dasar</h3>
+            <p>Pengertian trading, jenis instrumen, order, dan cara mengelola risiko.</p>
+            <div class="mini">Buka materi lengkap →</div>
+          </a>
+        </div>
+        <p class="note">Catatan: situs ini berisi catatan edukasi pribadi, bukan ajakan transaksi, sinyal profit, atau jaminan keuntungan.</p>
+      </div>
+    </section>
+
+    <section id="tujuan">
+      <div class="wrap">
+        <h2 class="sec-title">Tujuan Saat Ini</h2>
+        <p class="sec-sub">Rencana yang dijalani perlahan-lahan dengan batas aman.</p>
+        <div class="card goal">
+          <ul class="info-list" style="list-style:none">
+            <li><span class="check">✔</span><div><b>Membangun dana darurat lebih dulu</b><small>Dana darurat disiapkan sebelum aktivitas investasi atau trading.</small></div></li>
+            <li><span class="check">✔</span><div><b>Memahami dasar trading dan manajemen risiko</b><small>Mempelajari jenis aset, order, batas rugi, dan psikologi; tanpa leverage serta tanpa pinjaman.</small></div></li>
+            <li><span class="check">✔</span><div><b>Investasi jangka panjang secara bertahap</b><small>Hanya menggunakan uang yang siap rugi dengan alokasi kecil dan konsisten.</small></div></li>
+            <li><span class="check">✔</span><div><b>Mengikuti perkembangan teknologi pendukung riset</b><small>Memilih alat yang bermanfaat, simpel, dan tidak memaksa pengeluaran besar.</small></div></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ============ VIEW: INVESTASI REAL-TIME ============ -->
+  <div class="view" id="view-investasi">
+    <section class="subhero">
+      <div class="wrap">
+        <a class="btn btn-ghost" href="#/beranda">← Kembali ke Beranda</a>
+        <h1>Berita &amp; Data Investasi Real-Time</h1>
+        <p class="sec-sub" style="margin-bottom:0">Kartu dapat ditekan dan membuka sumber pasar/berita di tab baru. Pembaruan harga dan berita berasal langsung dari penyedia sumber, bukan diatur oleh situs ini.</p>
+      </div>
+    </section>
+    <section>
+      <div class="wrap">
+        <div class="grid grid-3">
+          <a class="card resource-card card-link" href="https://www.google.com/finance" target="_blank" rel="noopener">
+            <div class="icon">🔎</div><h3>Google Finance</h3>
+            <p>Grafik saham, indeks, mata uang, dan crypto; cocok untuk cek pergerakan cepat.</p>
+            <span class="btn btn-primary">Buka Real-Time</span>
+          </a>
+          <a class="card resource-card card-link" href="https://finance.yahoo.com/" target="_blank" rel="noopener">
+            <div class="icon">📰</div><h3>Yahoo Finance</h3>
+            <p>Berita pasar global, kutipan harga, grafik, dan ringkasan perusahaan.</p>
+            <span class="btn btn-primary">Buka Real-Time</span>
+          </a>
+          <a class="card resource-card card-link" href="https://www.investing.com/news/" target="_blank" rel="noopener">
+            <div class="icon">🌍</div><h3>Investing.com News</h3>
+            <p>Berita ekonomi, kalender data penting, dan komentar pasar multi-aset.</p>
+            <span class="btn btn-primary">Buka Real-Time</span>
+          </a>
+          <a class="card resource-card card-link" href="https://www.cnbc.com/markets/" target="_blank" rel="noopener">
+            <div class="icon">📡</div><h3>CNBC Markets</h3>
+            <p>Pergerakan saham, indeks, dan berita makro global secara berkala.</p>
+            <span class="btn btn-primary">Buka Real-Time</span>
+          </a>
+          <a class="card resource-card card-link" href="https://www.idx.co.id/id/data-pasar/ringkasan-perdagangan/ringkasan-index" target="_blank" rel="noopener">
+            <div class="icon">🇮🇩</div><h3>BEI / IDX Indonesia</h3>
+            <p>Data ringkasan indeks dan perdagangan pasar saham Indonesia.</p>
+            <span class="btn btn-primary">Buka Real-Time</span>
+          </a>
+          <a class="card resource-card card-link" href="https://www.coingecko.com/" target="_blank" rel="noopener">
+            <div class="icon">🪙</div><h3>CoinGecko</h3>
+            <p>Harga crypto, kapitalisasi pasar, dan pergerakan aset digital.</p>
+            <span class="btn btn-primary">Buka Real-Time</span>
+          </a>
+        </div>
+        <div class="note">
+          Cara aman membaca berita: bedakan fakta, opini, dan promosi produk; cek apakah platform/penasihat terdaftar di OJK/Bappebti; jangan FOMO; verifikasi ulang sebelum memakai uang. Berita belum tentu sama dengan rekomendasi membeli.
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ============ VIEW: MATERI TRADING ============ -->
+  <div class="view" id="view-trading">
+    <section class="subhero">
+      <div class="wrap">
+        <a class="btn btn-ghost" href="#/beranda">← Kembali ke Beranda</a>
+        <h1>Materi Dasar Trading</h1>
+        <p class="sec-sub" style="margin-bottom:0">Pengertian, cara kerja, instrumen, analisis, order, risiko, dan langkah belajar untuk pemula.</p>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <div class="card">
+          <h3 style="margin-top:0">Apa itu trading?</h3>
+          <p style="color:var(--muted)">
+            Trading adalah kegiatan membeli dan menjual aset dalam jangka pendek sampai menengah untuk memanfaatkan pergerakan harga.
+            Tujuannya menangkap selisih harga dari fluktuasi pasar, misalnya naik turunnya saham, mata uang, komoditas, atau crypto.
+          </p>
+          <p style="color:var(--muted);margin-top:10px">
+            Perbedaan singkat: <b>investasi</b> umumnya membeli dan menahan aset lebih lama untuk pertumbuhan nilai, pendapatan dividen/bunga, atau tujuan jangka panjang; <b>trading</b> lebih fokus pada pengambilan posisi berdasarkan pergerakan harga dalam hari, minggu, atau beberapa bulan.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <h2 class="sec-title">Jenis Instrumen yang Perlu Dikenal</h2>
+        <div class="grid grid-2" style="margin-top:20px">
+          <div class="card material-card"><h3>🗂️ Saham</h3><p>Tanda kepemilikan sebagian perusahaan. Harga dipengaruhi kinerja perusahaan, laba, berita industri, dan sentimen pasar.</p></div>
+          <div class="card material-card"><h3>💱 Forex / Mata Uang</h3><p>Pasangan mata uang, misal EUR/USD. Likuiditas besar tetapi banyak menggunakan leverage, sehingga risiko rugi bisa cepat.</p></div>
+          <div class="card material-card"><h3>🪙 Crypto</h3><p>Aset digital yang volatil tinggi; harganya bisa berubah tajam karena berita, likuiditas, dan sentimen komunitas.</p></div>
+          <div class="card material-card"><h3>🛢️ Komoditas</h3><p>Emas, minyak, kopi, gula, dan sejenisnya. Dipengaruhi penawaran, permintaan, musim, politik, dan kurs dolar.</p></div>
+          <div class="card material-card"><h3>📊 Indeks Pasar</h3><p>Keranjang sejumlah saham atau pasar, misal IHSG, S&amp;P 500, Nasdaq. Dipakai untuk melihat arah pasar secara umum.</p></div>
+          <div class="card material-card"><h3>🧾 Obligasi</h3><p>Surat utang dengan kupon tetap; umumnya volatilitas lebih rendah daripada saham, tetapi tetap ada risiko penerbit dan suku bunga.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <h2 class="sec-title">Cara Kerja Sebuah Posisi Trading</h2>
+        <div class="card steps" style="margin-top:20px">
+          <div class="step"><b>Memilih aset dan tujuan</b><small>Tentukan apakah mempelajari saham, emas, forex, crypto, atau indeks; jangan loncat ke semua sekaligus.</small></div>
+          <div class="step"><b>Menganalisis peluang</b><small>Menggabungkan kondisi harga, berita, dan data pendukung sebelum membuka posisi.</small></div>
+          <div class="step"><b>Menentukan arah</b><small>Memilih belah/naik (long) atau jual/turun (short) berdasarkan rencana, bukan emosi.</small></div>
+          <div class="step"><b>Memasang order dan batas risiko</b><small>Tentukan ukuran posisi, stop loss, dan target lebih dulu sebelum eksekusi.</small></div>
+          <div class="step"><b>Memantau dan mengevaluasi</b><small>Catat alasan masuk, hasil, kesalahan, dan pelajaran di jurnal trading.</small></div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <h2 class="sec-title">Tiga Jenis Analisis Dasar</h2>
+        <div class="grid grid-3" style="margin-top:20px">
+          <div class="card material-card"><h3>📉 Analisis Teknikal</h3><ul><li>Membaca grafik harga dan pola candle.</li><li>Support, resistance, tren, moving average, dan volume.</li><li>Bertanya: ke mana harga sedang bergerak?</li></ul></div>
+          <div class="card material-card"><h3>🏢 Analisis Fundamental</h3><ul><li>Laba, pendapatan, utang, dan valuasi saham.</li><li>Suku bunga, inflasi, kebijakan pemerintah, dan berita industri.</li><li>Bertanya: nilai dasar aset mendukung atau tidak?</li></ul></div>
+          <div class="card material-card"><h3>🧠 Analisis Sentimen</h3><ul><li>Persepsi pasar, berita viral, dan pola ramai FOMO.</li><li>Indikator sentimen dan suasana komunitas.</li><li>Bertanya: apakah pasar sedang terlalu takut atau terlalu serakah?</li></ul></div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <h2 class="sec-title">Jenis Order yang Harus Dikenal</h2>
+        <div class="card" style="margin-top:20px">
+          <div class="rowline"><b>Market Order</b><span>Dibuka langsung pada harga yang sedang berjalan.</span></div>
+          <div class="rowline"><b>Limit Order</b><span>Dibuka hanya jika harga mencapai batas yang diinginkan.</span></div>
+          <div class="rowline"><b>Stop Loss</b><span>Perintah menutup posisi otomatis saat rugi mencapai batas.</span></div>
+          <div class="rowline"><b>Take Profit</b><span>Perintah menutup posisi otomatis saat target keuntungan tercapai.</span></div>
+          <div class="rowline"><b>Pending Order</b><span>Order tertunda, misalnya buy stop di atas resistance atau sell stop di bawah support.</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <h2 class="sec-title">Gaya Trading Umum</h2>
+        <div class="grid grid-2" style="margin-top:20px">
+          <div class="card material-card"><h3>Scalping</h3><p>Posisi sangat singkat, dari detik sampai menit; butuh fokus tinggi, biaya transaksi sering terasa, kurang cocok untuk pemula yang multitasking.</p></div>
+          <div class="card material-card"><h3>Intraday</h3><p>Membuka dan menutup posisi dalam satu hari, tanpa menahan posisi semalaman.</p></div>
+          <div class="card material-card"><h3>Swing Trading</h3><p>Menahan posisi beberapa hari sampai minggu untuk menangkap gelombang tren.</p></div>
+          <div class="card material-card"><h3>Position Trading</h3><p>Cenderung jangka panjang, mendekati investasi; lebih sedikit pantauan tetapi butuh pemahaman nilai dasar.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <h2 class="sec-title">Risiko Utama dan Cara Menghadapinya</h2>
+        <div class="grid grid-2" style="margin-top:20px">
+          <div class="card material-card"><h3>⚠️ Risiko yang Harus Diingat</h3><ul><li>Harga bergerak cepat dan tidak bisa dijamin.</li><li>Leverage memperbesar untung dan rugi.</li><li>Spread, komisi, dan slippage memotong hasil.</li><li>Emosi FOMO dan balas dendam setelah rugi.</li><li>Platform tidak berizin atau penipuan investasi.</li></ul></div>
+          <div class="card material-card"><h3>🛡️ Aturan Manajemen Risiko</h3><ul><li>Gunakan hanya dana yang siap rugi.</li><li>Batasi rugi per posisi sekitar 1–2% dari modal trading.</li><li>Pasang stop loss sebelum posisi dibuka.</li><li>Jangan pakai pinjaman atau uang kebutuhan pokok.</li><li>Catat setiap posisi dalam jurnal untuk dievaluasi.</li></ul></div>
+        </div>
+        <div class="note">Platform resmi di Indonesia perlu dicek izinnya, misalnya lewat OJK untuk sektor keuangan dan Bappebti untuk komoditi berjangka. Tidak ada jaminan profit; akun demo sebaiknya dipakai sebelum modal nyata.</div>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <h2 class="sec-title">Langkah Belajar dari Nol</h2>
+        <div class="card steps" style="margin-top:20px">
+          <div class="step"><b>Pahami definisi dan instrumen</b><small>Hafalkan beda saham, forex, crypto, komoditas, dan indeks.</small></div>
+          <div class="step"><b>Pelajari analisis dasar</b><small>Mulai dari grafik, tren, support/resistance, dan satu sumber berita utama.</small></div>
+          <div class="step"><b>Pakai akun demo</b><small>Berlatih order tanpa uang nyata sampai memahami platform dan emosi.</small></div>
+          <div class="step"><b>Buat rencana tertulis</b><small>Tujuan, batas rugi, jenis instrumen, dan kapan tidak trading.</small></div>
+          <div class="step"><b>Jika lanjut, pilih platform berizin dan modal kecil</b><small>Jangan langsung besar; evaluasi hasil dan kesalahan secara rutin.</small></div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <h2 class="sec-title">Glosarium Singkat</h2>
+        <div class="card" style="margin-top:20px">
+          <div class="pill-grid">
+            <span class="tag tag-g">Bull: tren naik</span>
+            <span class="tag tag-o">Bear: tren turun</span>
+            <span class="tag tag-b">Volatilitas: tingkat pergerakan harga</span>
+            <span class="tag tag-g">Likuiditas: mudah dibeli/dijual</span>
+            <span class="tag tag-o">Leverage: daya tarik modal pinjaman platform</span>
+            <span class="tag tag-b">Margin: dana jaminan posisi</span>
+            <span class="tag tag-g">Spread: selisih harga beli dan jual</span>
+            <span class="tag tag-o">Slippage: beda harga eksekusi dengan harapan</span>
+            <span class="tag tag-b">Candlestick: grafik lilin harga</span>
+            <span class="tag tag-g">Support: area bawah yang menahan harga</span>
+            <span class="tag tag-o">Resistance: area atas yang menahan harga</span>
+          </div>
+        </div>
+        <div class="grid grid-3" style="margin-top:16px">
+          <a class="card resource-card card-link" href="https://www.investopedia.com/terms/t/trading.asp" target="_blank" rel="noopener"><h3>Investopedia: Trading</h3><p>Penjelasan bahasa Inggris tentang definisi dan dasar pasar.</p><span class="btn btn-ghost">Buka Materi</span></a>
+          <a class="card resource-card card-link" href="https://www.tradingview.com/" target="_blank" rel="noopener"><h3>TradingView</h3><p>Grafik gratis untuk latihan membaca pergerakan harga.</p><span class="btn btn-ghost">Buka Grafik</span></a>
+          <a class="card resource-card card-link" href="https://www.idx.co.id/" target="_blank" rel="noopener"><h3>BEI / IDX</h3><p>Edukasi dan data pasar saham Indonesia.</p><span class="btn btn-ghost">Buka Sumber</span></a>
+        </div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<!-- Kontak selalu terlihat di semua bagian -->
+<section id="kontak">
+  <div class="wrap">
+    <div class="card contact-card">
+      <h2 class="sec-title">Kontak Saya</h2>
+      <p class="sec-sub">Silakan berdiskusi seputar teknologi, investasi pemula, atau belajar trading dasar.</p>
+      <div class="contact-links">
+        <a class="btn btn-primary" href="https://wa.me/6289504362009?s=p" target="_blank" rel="noopener">WhatsApp</a>
+        <a class="btn btn-ghost" href="mailto:arielrachmad6@yahoo.com">Email</a>
+        <a class="btn btn-ghost" href="https://www.tiktok.com/@silentafter0?_r=1&_t=ZS-9CJZx7nlsTn" target="_blank" rel="noopener">TikTok</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>© <span id="tahun"></span> Rachmad Ariel Widyanto · Teknologi, Investasi &amp; Trading</span>
+  </div>
+</footer>
+
+<script>
+  const burger = document.getElementById('burger');
+  const menu = document.getElementById('menu');
+  burger.addEventListener('click', () => menu.classList.toggle('open'));
+
+  const routes = {
+    'beranda': 'view-beranda',
+    'investasi': 'view-investasi',
+    'trading': 'view-trading'
+  };
+
+  function showRoute() {
+    let hash = location.hash.replace('#/', '').replace('#', '');
+    if (hash === 'kontak') { hash = 'beranda'; }
+    if (!routes[hash]) hash = 'beranda';
+    document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+    document.getElementById(routes[hash]).classList.add('active');
+    menu.classList.remove('open');
+    if (location.hash === '#kontak') {
+      setTimeout(() => document.getElementById('kontak').scrollIntoView({behavior:'smooth'}), 60);
+    } else if (location.hash.startsWith('#/')) {
+      window.scrollTo({top:0, behavior:'smooth'});
+    }
+  }
+  window.addEventListener('hashchange', showRoute);
+  showRoute();
+
+  document.getElementById('tahun').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>

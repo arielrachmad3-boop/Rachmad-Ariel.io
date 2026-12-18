@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>MarketFlow — IHSG, BTC, Gold, Investasi & Trading</title>
+<meta name="description" content="Dashboard chart real-time IHSG, Bitcoin, emas; kalkulator investasi dan risiko trading; materi edukasi investasi dan trading pemula." />
+<meta name="theme-color" content="#070a10" />
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📊</text></svg>" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#070a10; --bg2:#0b111b; --card:#101824; --card2:#0d1420;
+    --line:#1e2b3b; --text:#e8eef7; --muted:#8fa1b7;
+    --green:#22c55e; --cyan:#22d3ee; --gold:#f5b942; --red:#fb7185;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{font-family:"Plus Jakarta Sans",system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.6;min-height:100vh}
+  body::before{content:"";position:fixed;inset:0;background:radial-gradient(700px 320px at 15% -10%,rgba(34,197,94,.15),transparent 60%),radial-gradient(700px 320px at 85% 0%,rgba(34,211,238,.13),transparent 60%),radial-gradient(600px 300px at 50% 110%,rgba(245,185,66,.10),transparent 60%);pointer-events:none;z-index:0}
+  a{text-decoration:none;color:inherit}
+  .wrap{max-width:1220px;margin:0 auto;padding:0 20px;position:relative;z-index:1}
+
+  .nav{position:sticky;top:0;z-index:50;background:rgba(7,10,16,.78);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+  .nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+  .brand{font-weight:800;font-size:1.15rem}
+  .brand span{color:var(--cyan)}
+  .menu{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+  .menu a{font-size:.88rem;font-weight:600;color:var(--muted);padding:7px 10px;border-radius:9px}
+  .menu a:hover{color:var(--cyan);background:rgba(34,211,238,.08)}
+  .burger{display:none;background:none;border:0;font-size:1.5rem;color:var(--text);cursor:pointer}
+
+  section{padding:34px 0;position:relative;z-index:1}
+  .eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:.76rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--cyan);margin-bottom:8px}
+  .eyebrow::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 12px var(--green)}
+  .section-head{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:18px}
+  h1{font-size:1.65rem;font-weight:800}
+  .section-head p{color:var(--muted);font-size:.88rem;max-width:560px}
+
+  .ticker{margin-bottom:16px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#0a111a}
+  .ticker .tradingview-widget-container{height:54px}
+
+  .chart-row{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  .chart-card{background:linear-gradient(180deg,var(--card),var(--card2));border:1px solid var(--line);border-radius:18px;padding:12px;box-shadow:0 18px 44px rgba(0,0,0,.32);min-width:0}
+  .chart-top{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:4px 6px 10px}
+  .chart-title{display:flex;align-items:center;gap:10px;font-weight:700;font-size:.92rem}
+  .dot{width:10px;height:10px;border-radius:50%;display:inline-block;flex:none}
+  .dot.green{background:var(--green);box-shadow:0 0 12px var(--green)}
+  .dot.cyan{background:var(--cyan);box-shadow:0 0 12px var(--cyan)}
+  .dot.gold{background:var(--gold);box-shadow:0 0 12px var(--gold)}
+  .chart-tag{font-size:.72rem;color:var(--muted);border:1px solid var(--line);padding:3px 9px;border-radius:999px;white-space:nowrap}
+  .chart-box{border-radius:12px;overflow:hidden;background:#0a111a;border:1px solid var(--line);height:420px;min-width:0}
+  .tv-box .tradingview-widget-container{height:100%;width:100%;background:#0a111a;min-width:0}
+  .tv-box .tradingview-widget-container__widget{height:100%;width:100%;background:#0a111a;min-width:0}
+  .tv-box iframe{display:block;width:100%;height:100%;border:0;background:#0a111a;min-width:0}
+  .tv-box .tradingview-widget-copyright{display:none}
+
+  .note{margin-top:14px;color:var(--muted);font-size:.8rem;background:rgba(34,211,238,.06);border:1px solid rgba(34,211,238,.16);border-radius:12px;padding:11px 14px}
+  .quick-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+
+  .news-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  .grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px}
+  .card-link{display:block;color:inherit;transition:transform .15s ease,border-color .15s ease,box-shadow .15s ease;cursor:pointer}
+  .card-link:hover{transform:translateY(-3px);border-color:rgba(34,211,238,.35);box-shadow:0 16px 36px rgba(0,0,0,.28)}
+  .card h2,.card h3{font-size:1.02rem;margin-bottom:8px}
+  .card p,.card li{color:var(--muted);font-size:.87rem}
+  .card ul{margin:10px 0 0 18px}
+  .card li{margin:6px 0}
+  .accent-green{border-top:3px solid var(--green)}
+  .accent-cyan{border-top:3px solid var(--cyan)}
+  .accent-gold{border-top:3px solid var(--gold)}
+  .accent-red{border-top:3px solid var(--red)}
+  .card-icon{font-size:1.5rem;margin-bottom:8px}
+  .card-cta{display:inline-flex;margin-top:14px;color:var(--cyan);font-weight:700;font-size:.84rem;gap:6px;align-items:center}
+  .pill{display:inline-block;font-size:.75rem;font-weight:600;padding:4px 10px;border-radius:999px;margin:6px 6px 0 0;background:rgba(34,211,238,.10);color:var(--cyan);border:1px solid rgba(34,211,238,.18)}
+  .pill.gold{background:rgba(245,185,66,.10);color:var(--gold);border-color:rgba(245,185,66,.20)}
+  .pill.green{background:rgba(34,197,94,.10);color:var(--green);border-color:rgba(34,197,94,.20)}
+
+  .steps{counter-reset:langkah}
+  .step{position:relative;padding:12px 14px 12px 52px;border-bottom:1px solid var(--line)}
+  .step:last-child{border-bottom:0}
+  .step::before{counter-increment:langkah;content:counter(langkah);position:absolute;left:14px;top:15px;width:26px;height:26px;border-radius:50%;background:var(--cyan);color:#071018;display:flex;align-items:center;justify-content:center;font-size:.8rem;font-weight:800}
+  .step b{display:block;font-size:.92rem}
+  .step small{color:var(--muted)}
+
+  .tool-card{margin-top:14px}
+  .tool-title{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+  .input-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  .field label{display:block;font-size:.78rem;color:var(--muted);margin-bottom:6px;font-weight:600}
+  .field input,.field select{width:100%;background:#0a111a;border:1px solid var(--line);color:var(--text);border-radius:10px;padding:10px 12px;font:inherit;outline:none}
+  .field input:focus,.field select:focus{border-color:rgba(34,211,238,.45)}
+  .tool-btn{margin-top:12px;border:0;border-radius:11px;padding:11px 16px;background:linear-gradient(135deg,var(--cyan),#0891b2);color:#05131a;font-weight:800;cursor:pointer}
+  .result-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:14px}
+  .result{background:#0a111a;border:1px solid var(--line);border-radius:12px;padding:12px}
+  .result span{font-size:.72rem;color:var(--muted);display:block}
+  .result b{display:block;margin-top:4px;font-size:.95rem;color:var(--text)}
+  .profile-row{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}
+  .profile-btn{border:1px solid var(--line);background:#0a111a;color:var(--muted);border-radius:999px;padding:9px 14px;font-weight:700;font-size:.82rem;cursor:pointer}
+  .profile-btn.active{background:rgba(34,211,238,.12);border-color:rgba(34,211,238,.45);color:var(--cyan)}
+  .check-list{display:grid;grid-template-columns:repeat(2,1fr);gap:10px 18px;margin-top:10px}
+  .check-list label{display:flex;gap:10px;align-items:flex-start;color:var(--muted);font-size:.86rem}
+  .check-list input{margin-top:5px;accent-color:var(--green)}
+  .progress-line{margin-top:12px;font-size:.84rem;color:var(--gold);font-weight:700}
+
+  .contact-card{text-align:center;padding:34px 22px}
+  .contact-links{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:18px}
+  .btn{padding:12px 20px;border-radius:12px;font-weight:700;font-size:.92rem;display:inline-flex;align-items:center;gap:8px;border:1px solid transparent}
+  .btn-primary{background:linear-gradient(135deg,var(--green),#16a34a);color:#06120a}
+  .btn-cyan{background:rgba(34,211,238,.10);border-color:rgba(34,211,238,.28);color:var(--cyan)}
+  .btn-gold{background:rgba(245,185,66,.10);border-color:rgba(245,185,66,.28);color:var(--gold)}
+
+  footer{border-top:1px solid var(--line);padding:26px 0;color:var(--muted);font-size:.84rem;text-align:center;position:relative;z-index:1}
+  footer strong{color:var(--text)}
+
+  @media(max-width:980px){
+    .grid-3,.news-grid,.chart-row{grid-template-columns:1fr}
+    .chart-box{height:340px}
+    .grid-2{grid-template-columns:1fr}
+    .input-grid,.result-grid{grid-template-columns:1fr 1fr}
+    .check-list{grid-template-columns:1fr}
+  }
+  @media(max-width:640px){
+    .burger{display:block}
+    .menu{position:absolute;top:64px;left:0;right:0;background:rgba(9,14,22,.98);flex-direction:column;align-items:stretch;gap:0;display:none;border-bottom:1px solid var(--line)}
+    .menu.open{display:flex}
+    .menu a{padding:13px 20px}
+    h1{font-size:1.35rem}
+    .result-grid,.input-grid{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#dashboard">Market<span>Flow</span></a>
+    <button class="burger" id="burger" aria-label="Buka menu">☰</button>
+    <nav class="menu" id="menu">
+      <a href="#dashboard">Dashboard</a>
+      <a href="#berita">Berita Real-Time</a>
+      <a href="#investasi">Investasi</a>
+      <a href="#trading">Trading</a>
+      <a href="#kontak">Kontak</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <!-- ===== Dashboard chart ===== -->
+  <section id="dashboard">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">Real-Time Market Dashboard</span>
+          <h1>Chart IHSG · BTC · Gold</h1>
+        </div>
+        <p>Tiga chart utama tampil dalam satu baris di layar lebar. Harga berasal dari penyedia grafik dan dapat berstatus indikatif atau memiliki jeda untuk instrumen tertentu.</p>
+      </div>
+
+      <div class="ticker">
+        <div class="tradingview-widget-container">
+          <div class="tradingview-widget-container__widget"></div>
+          <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-ticker-tape.js" async>
+          {
+            "symbols": [
+              {"proName":"IDX:COMPOSITE","title":"IHSG"},
+              {"proName":"BINANCE:BTCUSDT","title":"BTC/USDT"},
+              {"proName":"OANDA:XAUUSD","title":"Emas"},
+              {"proName":"FOREXCOM:SPXUSD","title":"S&P 500"},
+              {"proName":"TVC:DXY","title":"Dollar Index"}
+            ],
+            "showSymbolLogo": true,
+            "colorTheme": "dark",
+            "isTransparent": false,
+            "displayMode": "adaptive",
+            "locale": "id"
+          }
+          </script>
+        </div>
+      </div>
+
+      <div class="chart-row">
+        <div class="chart-card">
+          <div class="chart-top">
+            <div class="chart-title"><span class="dot green"></span>IHSG</div>
+            <span class="chart-tag">IDX:COMPOSITE</span>
+          </div>
+          <div class="chart-box tv-box">
+            <div class="tradingview-widget-container">
+              <div class="tradingview-widget-container__widget"></div>
+              <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-advanced-chart.js" async>
+              {
+                "autosize": true,
+                "symbol": "IDX:COMPOSITE",
+                "interval": "D",
+                "theme": "dark",
+                "style": "1",
+                "locale": "id",
+                "timezone": "Asia/Jakarta",
+                "allow_symbol_change": true,
+                "support_host": "https://www.tradingview.com"
+              }
+              </script>
+            </div>
+          </div>
+        </div>
+
+        <div class="chart-card">
+          <div class="chart-top">
+            <div class="chart-title"><span class="dot cyan"></span>Bitcoin</div>
+            <span class="chart-tag">BINANCE:BTCUSDT</span>
+          </div>
+          <div class="chart-box tv-box">
+            <div class="tradingview-widget-container">
+              <div class="tradingview-widget-container__widget"></div>
+              <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-advanced-chart.js" async>
+              {
+                "autosize": true,
+                "symbol": "BINANCE:BTCUSDT",
+                "interval": "60",
+                "theme": "dark",
+                "style": "1",
+                "locale": "id",
+                "timezone": "Asia/Jakarta",
+                "allow_symbol_change": true,
+                "support_host": "https://www.tradingview.com"
+              }
+              </script>
+            </div>
+          </div>
+        </div>
+
+        <div class="chart-card">
+          <div class="chart-top">
+            <div class="chart-title"><span class="dot gold"></span>Gold / Emas</div>
+            <span class="chart-tag">OANDA:XAUUSD</span>
+          </div>
+          <div class="chart-box tv-box">
+            <div class="tradingview-widget-container">
+              <div class="tradingview-widget-container__widget"></div>
+              <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-advanced-chart.js" async>
+              {
+                "autosize": true,
+                "symbol": "OANDA:XAUUSD",
+                "interval": "60",
+                "theme": "dark",
+                "style": "1",
+                "locale": "id",
+                "timezone": "Asia/Jakarta",
+                "allow_symbol_change": true,
+                "support_host": "https://www.tradingview.com"
+              }
+              </script>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <p class="note">Chart bisa diubah timeframe-nya lewat toolbar. Ini alat edukasi visual, bukan sinyal otomatis beli/jual.</p>
+      <div class="quick-actions">
+        <a class="btn btn-cyan" href="https://www.tradingview.com/symbols/IDX-COMPOSITE/" target="_blank" rel="noopener">Buka chart IHSG</a>
+        <a class="btn btn-cyan" href="https://www.tradingview.com/symbols/BINANCE-BTCUSDT/" target="_blank" rel="noopener">Buka chart BTC</a>
+        <a class="btn btn-gold" href="https://www.tradingview.com/symbols/OANDA-XAUUSD/" target="_blank" rel="noopener">Buka chart Emas</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Berita pasar ===== -->
+  <section id="berita">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">Sumber Langsung</span>
+          <h1>Berita &amp; Data Pasar Real-Time</h1>
+        </div>
+        <p>Kartu dapat ditekan dan membuka sumber berita/pasar di tab baru. Gunakan untuk membandingkan fakta sebelum mengambil keputusan.</p>
+      </div>
+
+      <div class="news-grid">
+        <a class="card card-link accent-cyan" href="https://www.google.com/finance" target="_blank" rel="noopener">
+          <div class="card-icon">🔎</div><h3>Google Finance</h3>
+          <p>Grafik saham, indeks, mata uang, dan crypto untuk cek pergerakan cepat.</p>
+          <span class="card-cta">Buka sumber →</span>
+        </a>
+        <a class="card card-link accent-green" href="https://finance.yahoo.com/topic/latest-news/" target="_blank" rel="noopener">
+          <div class="card-icon">📰</div><h3>Yahoo Finance News</h3>
+          <p>Berita pasar global, kutipan harga, dan ringkasan perusahaan.</p>
+          <span class="card-cta">Buka berita →</span>
+        </a>
+        <a class="card card-link accent-gold" href="https://www.investing.com/news/" target="_blank" rel="noopener">
+          <div class="card-icon">🌍</div><h3>Investing.com News</h3>
+          <p>Berita ekonomi, kalender data penting, dan komentar multi-aset.</p>
+          <span class="card-cta">Buka berita →</span>
+        </a>
+        <a class="card card-link accent-cyan" href="https://www.cnbc.com/markets/" target="_blank" rel="noopener">
+          <div class="card-icon">📡</div><h3>CNBC Markets</h3>
+          <p>Pergerakan indeks global, saham, dan berita makro terkini.</p>
+          <span class="card-cta">Buka pasar →</span>
+        </a>
+        <a class="card card-link accent-green" href="https://www.idx.co.id/" target="_blank" rel="noopener">
+          <div class="card-icon">🇮🇩</div><h3>BEI / IDX Indonesia</h3>
+          <p>Data resmi pasar saham Indonesia, indeks, dan publikasi IDX.</p>
+          <span class="card-cta">Buka data IDX →</span>
+        </a>
+        <a class="card card-link accent-gold" href="https://www.coingecko.com/" target="_blank" rel="noopener">
+          <div class="card-icon">🪙</div><h3>CoinGecko</h3>
+          <p>Harga crypto, kapitalisasi pasar, dan data pergerakan aset digital.</p>
+          <span class="card-cta">Buka crypto →</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Investasi ===== -->
+  <section id="investasi">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">Bagian Investasi</span>
+          <h1>Investasi Lengkap untuk Pemula</h1>
+        </div>
+        <p>Materi bisa dibuka dari kartu, lalu coba kalkulator alokasi sederhana. Semua angka hanya simulasi pendidikan, bukan rekomendasi produk.</p>
+      </div>
+
+      <div class="grid-3">
+        <a class="card card-link accent-green" href="https://sikapiuangmu.ojk.go.id/FrontEnd/CMS/Articles/40942" target="_blank" rel="noopener">
+          <h3>1. Apa Itu Investasi?</h3>
+          <p>Investasi menahan aset lebih lama untuk pertumbuhan nilai, pendapatan dividen/kupon, atau mencapai tujuan keuangan.</p>
+          <span class="pill green">Jangka panjang</span><span class="pill green">Konsisten</span>
+          <span class="card-cta">Buka penjelasan OJK →</span>
+        </a>
+        <a class="card card-link accent-cyan" href="https://www.idx.co.id/id/investhub/punya" target="_blank" rel="noopener">
+          <h3>2. Instrumen Umum</h3>
+          <ul>
+            <li>Saham, indeks saham, dan ETF.</li>
+            <li>Reksa dana pasar uang, pendapatan tetap, campuran, dan saham.</li>
+            <li>Obligasi/SBN serta emas fisik atau ETF emas.</li>
+            <li>Crypto hanya dengan dana siap rugi dan kapasitas belajar tinggi.</li>
+          </ul>
+          <span class="card-cta">Buka panduan IDX →</span>
+        </a>
+        <a class="card card-link accent-gold" href="https://www.ojk.go.id/id/default.aspx" target="_blank" rel="noopener">
+          <h3>3. Prinsip Aman</h3>
+          <ul>
+            <li>Dana darurat dan kebutuhan wajib didahulukan.</li>
+            <li>Pahami risiko, biaya, dan likuiditas produk.</li>
+            <li>Pakai alokasi kecil, rutin, dan tidak berutang.</li>
+            <li>Hindari janji profit tinggi tanpa penjelasan risiko.</li>
+            <li>Cek izin produk dan penyedia.</li>
+          </ul>
+          <span class="card-cta">Cek regulator OJK →</span>
+        </a>
+      </div>
+
+      <div class="grid-2" style="margin-top:14px">
+        <div class="card">
+          <h3>Bedakan Investasi dan Trading</h3>
+          <ul>
+            <li><b>Investasi</b>: horizon panjang, fokus nilai dasar, alokasi berkala, dan emosi yang dijaga.</li>
+            <li><b>Trading</b>: horizon pendek sampai menengah, memakai analisis teknikal/fundamental, target dan stop loss tertulis.</li>
+            <li><b>Dana berbeda</b>: uang kebutuhan pokok tidak boleh dipakai untuk trading atau spekulasi.</li>
+            <li><b>Hasil tidak dijamin</b>: semua instrumen berisiko, termasuk reksa dana dan saham.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Langkah Alokasi Sederhana</h3>
+          <div class="steps">
+            <div class="step"><b>Catat pemasukan dan kebutuhan wajib</b><small>Catat sewa/kos, makan, transport, sekolah, dan tagihan tetap.</small></div>
+            <div class="step"><b>Bangun dana darurat</b><small>Idealnya 3–6 kali pengeluaran bulanan, ditempatkan di instrumen likuid.</small></div>
+            <div class="step"><b>Pilih instrumen yang dipahami</b><small>Mulai dari satu kategori dan satu penyedia terverifikasi.</small></div>
+            <div class="step"><b>Diversifikasi secukupnya</b><small>Jangan semua dana di satu saham, koin, atau produk.</small></div>
+            <div class="step"><b>Review berkala</b><small>Evaluasi biaya, tujuan, dan profil risiko tanpa panik saat harga turun.</small></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card tool-card">
+        <div class="tool-title">
+          <div>
+            <h3>Kalkulator Alokasi Bulanan</h3>
+            <p>Masukkan angka bulanan, pilih profil risiko, lalu tekan hitung.</p>
+          </div>
+        </div>
+        <div class="profile-row">
+          <button class="profile-btn" data-profile="konservatif" type="button">Konservatif</button>
+          <button class="profile-btn active" data-profile="moderat" type="button">Moderat</button>
+          <button class="profile-btn" data-profile="agresif" type="button">Agresif</button>
+        </div>
+        <div class="input-grid">
+          <div class="field"><label for="income">Pemasukan bersih / bulan (Rp)</label><input id="income" type="number" min="0" inputmode="numeric" placeholder="Contoh: 2500000" value="2500000" /></div>
+          <div class="field"><label for="expense">Pengeluaran wajib / bulan (Rp)</label><input id="expense" type="number" min="0" inputmode="numeric" placeholder="Contoh: 1800000" value="1800000" /></div>
+          <div class="field"><label for="months">Target dana darurat (bulan)</label><select id="months"><option value="3">3 bulan</option><option value="6" selected>6 bulan</option><option value="9">9 bulan</option></select></div>
+        </div>
+        <button class="tool-btn" id="calcAllocation" type="button">Hitung alokasi</button>
+        <div class="result-grid">
+          <div class="result"><span>Sisa bulanan</span><b id="allocSisa">—</b></div>
+          <div class="result"><span>Target dana darurat</span><b id="allocEmergency">—</b></div>
+          <div class="result"><span>Dana bisa dialokasikan</span><b id="allocInvestable">—</b></div>
+          <div class="result"><span>Profil aktif</span><b id="allocProfile">Moderat</b></div>
+        </div>
+        <div class="result-grid" id="allocSplit"></div>
+        <p class="note">Contoh pembagian edukasi. Crypto bukan bagian inti alokasi pemula; jika dipakai, batasi pada jumlah yang tetap siap hilang dan jangan berutang.</p>
+      </div>
+
+      <div class="grid-3" style="margin-top:14px">
+        <a class="card card-link accent-green" href="https://sikapiuangmu.ojk.go.id/FrontEnd/CMS/Articles/40942" target="_blank" rel="noopener">
+          <h3>Reksa Dana Menurut OJK</h3>
+          <p>Jenis pasar uang, pendapatan tetap, campuran, dan saham beserta profil risikonya.</p>
+          <span class="card-cta">Buka materi →</span>
+        </a>
+        <a class="card card-link accent-cyan" href="https://www.idx.co.id/Portals/0/StaticData/Information/ForInvestor/HowToBecomeAnInvestor/HTBAI-Ind-2015.pdf" target="_blank" rel="noopener">
+          <h3>Cara Mulai Saham / IDX</h3>
+          <p>PDF dasar menjadi investor saham, dari rekening efek hingga langkah transaksi.</p>
+          <span class="card-cta">Buka PDF IDX →</span>
+        </a>
+        <a class="card card-link accent-gold" href="https://www.logammulia.com/id/" target="_blank" rel="noopener">
+          <h3>Emas sebagai Aset Pelindung Nilai</h3>
+          <p>Lihat harga dan produk emas resmi, lalu bandingkan dengan biaya penyimpanan serta spread beli/jual.</p>
+          <span class="card-cta">Cek sumber emas →</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Trading ===== -->
+  <section id="trading">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">Bagian Trading</span>
+          <h1>Trading Lengkap: Materi, Kalkulator, dan Checklist</h1>
+        </div>
+        <p>Setiap kartu materi bisa ditekan. Mulai dari akun demo dan kalkulator risiko; jangan langsung pakai dana pokok.</p>
+      </div>
+
+      <div class="grid-3">
+        <a class="card card-link accent-cyan" href="https://www.tradingview.com/markets/" target="_blank" rel="noopener">
+          <h3>1. Pengertian Trading</h3>
+          <p>Trading adalah jual-beli aset jangka pendek sampai menengah untuk memanfaatkan pergerakan harga. Bukan cara cepat kaya; ini keterampilan yang perlu latihan, catatan, dan evaluasi.</p>
+          <span class="card-cta">Lihat pasar &rarr;</span>
+        </a>
+        <a class="card card-link accent-green" href="https://www.idx.co.id/" target="_blank" rel="noopener">
+          <h3>2. Instrumen Trading</h3>
+          <ul>
+            <li>Saham dan indeks pasar.</li>
+            <li>Forex / pasangan mata uang.</li>
+            <li>Crypto dengan volatilitas tinggi.</li>
+            <li>Emas dan komoditas.</li>
+          </ul>
+          <span class="card-cta">Buka data IDX &rarr;</span>
+        </a>
+        <a class="card card-link accent-gold" href="https://www.tradingview.com/support/solutions/43000759577/" target="_blank" rel="noopener">
+          <h3>3. Analisis Teknikal</h3>
+          <ul>
+            <li>Grafik candle dan arah tren.</li>
+            <li>Support dan resistance.</li>
+            <li>Moving average, RSI/MACD sebagai konteks.</li>
+            <li>Volume mengonfirmasi kekuatan gerakan.</li>
+          </ul>
+          <span class="card-cta">Buka dasar teknikal &rarr;</span>
+        </a>
+        <a class="card card-link accent-green" href="https://www.idx.co.id/id/investor/pantau" target="_blank" rel="noopener">
+          <h3>4. Analisis Fundamental</h3>
+          <ul>
+            <li>Laba, pendapatan, arus kas, dan utang.</li>
+            <li>Suku bunga, inflasi, serta kebijakan pemerintah.</li>
+            <li>Kondisi industri, berita perusahaan, dan pasokan aset.</li>
+            <li>Laporan keuangan tahunan dan triwulanan.</li>
+          </ul>
+          <span class="card-cta">Buka sumber IDX &rarr;</span>
+        </a>
+        <a class="card card-link accent-cyan" href="https://www.finra.org/investors/investing/investment-products/stocks/order-types" target="_blank" rel="noopener">
+          <h3>5. Jenis Order</h3>
+          <ul>
+            <li><b>Market</b>: eksekusi pada harga tersedia.</li>
+            <li><b>Limit</b>: hanya di harga tertentu atau lebih baik.</li>
+            <li><b>Stop Loss</b>: batas rugi otomatis.</li>
+            <li><b>Take Profit</b>: target keluar otomatis.</li>
+          </ul>
+          <span class="card-cta">Buka jenis order &rarr;</span>
+        </a>
+        <a class="card card-link accent-gold" href="https://www.firstprudentialmarkets.com/en-sg/education/trading-tips/scalping-day-trading-swing-trading-position-trading/" target="_blank" rel="noopener">
+          <h3>6. Gaya Trading</h3>
+          <ul>
+            <li>Scalping: detik sampai menit, stres dan biaya tinggi.</li>
+            <li>Intraday: tutup posisi dalam satu sesi.</li>
+            <li>Swing: beberapa hari sampai minggu.</li>
+            <li>Position: tren lebih panjang, mendekati investasi.</li>
+          </ul>
+          <span class="card-cta">Bandingkan gaya &rarr;</span>
+        </a>
+        <a class="card card-link accent-red" href="https://bappebti.go.id/resources/docs/brochures_2015-02-03_16-22-49_PBK.compressed_.pdf" target="_blank" rel="noopener">
+          <h3>7. Risiko Utama</h3>
+          <ul>
+            <li>Harga bergerak cepat dan tidak dijamin.</li>
+            <li>Leverage memperbesar untung dan rugi.</li>
+            <li>Spread, komisi, slippage, dan biaya swap.</li>
+            <li>FOMO, balas dendam, dan overtrading.</li>
+            <li>Platform tidak berizin atau tidak teregulasi.</li>
+          </ul>
+          <span class="card-cta">Baca peringatan resmi &rarr;</span>
+        </a>
+        <a class="card card-link accent-green" href="https://bappebti.go.id/resources/docs/brosur_leaflet_2001_01_09_pmc0e8bx.pdf" target="_blank" rel="noopener">
+          <h3>8. Manajemen Risiko</h3>
+          <ul>
+            <li>Batas rugi satu posisi sekitar 1–2% modal trading.</li>
+            <li>Stop loss ditetapkan sebelum entry.</li>
+            <li>Tanpa pinjaman, leverage tinggi, atau uang kebutuhan pokok.</li>
+            <li>Catat entry, alasan, target, stop, dan hasil di jurnal.</li>
+          </ul>
+          <span class="card-cta">Buka panduan aman &rarr;</span>
+        </a>
+        <a class="card card-link accent-cyan" href="https://www.tradingview.com/paper-trading/" target="_blank" rel="noopener">
+          <h3>9. Urutan Belajar &amp; Akun Demo</h3>
+          <div class="steps">
+            <div class="step"><b>Pahami dasar</b><small>Jenis aset, kosakata, jam pasar, dan biaya.</small></div>
+            <div class="step"><b>Pelajari chart</b><small>Tren, support, resistance, volume, dan indikator dasar.</small></div>
+            <div class="step"><b>Pakai akun demo</b><small>Latihan entry, target, dan stop tanpa modal nyata.</small></div>
+            <div class="step"><b>Modal sangat kecil</b><small>Evaluasi rasio menang/rugi dan psikologi sebelum menambah dana.</small></div>
+          </div>
+          <span class="card-cta">Buka paper trading &rarr;</span>
+        </a>
+      </div>
+
+      <div class="card tool-card">
+        <div class="tool-title">
+          <div>
+            <h3>Kalkulator Risiko dan Position Size</h3>
+            <p>Hitung maksimal rugi, rasio reward/risk, dan perkiraan kuantitas sebelum membuka posisi.</p>
+          </div>
+        </div>
+        <div class="input-grid">
+          <div class="field"><label for="capital">Modal akun (Rp/USDT)</label><input id="capital" type="number" min="0" inputmode="decimal" value="1000000" /></div>
+          <div class="field"><label for="riskPct">Risiko per posisi (%)</label><input id="riskPct" type="number" min="0.1" max="10" step="0.1" value="1" /></div>
+          <div class="field"><label for="direction">Arah rencana</label><select id="direction"><option value="buy">Beli / Long</option><option value="sell">Jual / Short</option></select></div>
+          <div class="field"><label for="entry">Harga entry</label><input id="entry" type="number" min="0" step="any" value="1000" /></div>
+          <div class="field"><label for="stop">Harga stop loss</label><input id="stop" type="number" min="0" step="any" value="985" /></div>
+          <div class="field"><label for="target">Harga take profit</label><input id="target" type="number" min="0" step="any" value="1030" /></div>
+        </div>
+        <button class="tool-btn" id="calcRisk" type="button">Hitung risiko posisi</button>
+        <div class="result-grid">
+          <div class="result"><span>Dana siap rugi</span><b id="riskAmount">—</b></div>
+          <div class="result"><span>Jarak harga ke stop</span><b id="riskDistance">—</b></div>
+          <div class="result"><span>Perkiraan kuantitas</span><b id="riskSize">—</b></div>
+          <div class="result"><span>Rasio reward / risk</span><b id="riskRR">—</b></div>
+        </div>
+        <div class="result-grid">
+          <div class="result"><span>Estimasi rugi jika stop kena</span><b id="riskLoss">—</b></div>
+          <div class="result"><span>Estimasi untung jika target kena</span><b id="riskGain">—</b></div>
+          <div class="result"><span>Status rasio</span><b id="riskStatus">—</b></div>
+          <div class="result"><span>Catatan</span><b style="font-size:.78rem;font-weight:600">Sesuaikan lot kontrak di broker</b></div>
+        </div>
+        <p class="note">Kalkulator memakai satuan harga/unit yang kamu masukkan. Untuk saham, ubah ke lot (umumnya 100 lembar); untuk forex/komoditas, kontrak dan nilai pip berbeda per broker.</p>
+      </div>
+
+      <div class="card tool-card">
+        <h3>Checklist Pra-Trading</h3>
+        <p>Centang sebelum mempertimbangkan posisi nyata. Jika ada yang belum beres, latihan dulu di demo.</p>
+        <div class="check-list">
+          <label><input type="checkbox" class="trade-check" /> Sudah punya dana darurat dan tidak memakai uang sekolah/kos.</label>
+          <label><input type="checkbox" class="trade-check" /> Sudah pelajari instrumen, jam pasar, dan biaya transaksi.</label>
+          <label><input type="checkbox" class="trade-check" /> Penyedia/regulator sudah dicek; tidak ada janji pasti profit.</label>
+          <label><input type="checkbox" class="trade-check" /> Sudah punya catatan entry, alasan, target, dan stop loss.</label>
+          <label><input type="checkbox" class="trade-check" /> Risiko satu posisi tidak melebihi batas yang ditentukan.</label>
+          <label><input type="checkbox" class="trade-check" /> Sudah mencoba akun demo dan memiliki jurnal evaluasi.</label>
+        </div>
+        <div class="progress-line" id="checkProgress">Progress: 0 dari 6 checklist tercentang.</div>
+      </div>
+
+      <div class="card" style="margin-top:14px">
+        <h3>Glosarium Singkat</h3>
+        <div>
+          <span class="pill">Bull: tren naik</span>
+          <span class="pill">Bear: tren turun</span>
+          <span class="pill gold">Volatilitas: tingkat kecepatan dan besar pergerakan harga</span>
+          <span class="pill green">Likuiditas: mudah dibeli atau dijual tanpa menggerakkan harga besar</span>
+          <span class="pill">Leverage: daya beli/pinjaman yang memperbesar eksposur dan risiko</span>
+          <span class="pill gold">Margin: dana jaminan yang mengikat posisi</span>
+          <span class="pill green">Spread: selisih harga beli dan jual</span>
+          <span class="pill">Support: area bawah yang sering menahan harga</span>
+          <span class="pill gold">Resistance: area atas yang sering menahan kenaikan</span>
+          <span class="pill green">Slippage: selisih harga order dengan harga eksekusi sebenarnya</span>
+        </div>
+        <p class="note">Cek izin platform lewat OJK untuk sektor jasa keuangan dan Bappebti untuk perdagangan berjangka komoditi. Tidak ada jaminan profit; akun demo sebaiknya dipakai sebelum modal nyata.</p>
+      </div>
+
+      <div class="grid-3" style="margin-top:14px">
+        <a class="card card-link accent-red" href="https://bappebti.go.id/resources/docs/brosur_leaflet_1970_01_01_f2lib1mw.pdf" target="_blank" rel="noopener">
+          <h3>Peringatan Resiko PBK</h3>
+          <p>Dokumen resmi Bappebti tentang tingginya risiko perdagangan berjangka komoditi.</p>
+          <span class="card-cta">Baca PDF &rarr;</span>
+        </a>
+        <a class="card card-link accent-cyan" href="https://www.tradingview.com/paper-trading/" target="_blank" rel="noopener">
+          <h3>Latihan Tanpa Modal Nyata</h3>
+          <p>Gunakan paper trading untuk menguji rencana sebelum menggunakan uang sungguhan.</p>
+          <span class="card-cta">Buka demo &rarr;</span>
+        </a>
+        <a class="card card-link accent-gold" href="https://www.tradingview.com/symbols/BINANCE-BTCUSDT/" target="_blank" rel="noopener">
+          <h3>Chart Interaktif BTC</h3>
+          <p>Tambah indikator, ubah timeframe, dan uji pembacaan support/resistance secara visual.</p>
+          <span class="card-cta">Buka chart &rarr;</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Kontak ===== -->
+  <section id="kontak">
+    <div class="wrap">
+      <div class="card contact-card">
+        <span class="eyebrow">Hubungi</span>
+        <h1 style="font-size:1.45rem">Kontak</h1>
+        <p class="note" style="text-align:left;max-width:620px;margin:12px auto 0">Diskusi seputar materi investasi, chart, atau belajar trading dasar. Pesan edukasi; bukan ajakan transaksi, sinyal berbayar, atau jaminan keuntungan.</p>
+        <div class="contact-links">
+          <a class="btn btn-primary" href="https://wa.me/6289504362009?s=p" target="_blank" rel="noopener">WhatsApp</a>
+          <a class="btn btn-cyan" href="mailto:arielrachmad6@yahoo.com">Email</a>
+          <a class="btn btn-gold" href="https://www.tiktok.com/@silentafter0?_r=1&_t=ZS-9CJZx7nlsTn" target="_blank" rel="noopener">TikTok</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div>Diterbitkan oleh <strong>Rachmad Ariel Widyanto</strong></div>
+  <div style="margin-top:6px">© <span id="tahun"></span> MarketFlow · Edukasi Teknologi, Investasi &amp; Trading</div>
+</footer>
+
+<script>
+  const burger = document.getElementById('burger');
+  const menu = document.getElementById('menu');
+  burger.addEventListener('click', () => menu.classList.toggle('open'));
+  menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => menu.classList.remove('open')));
+  document.getElementById('tahun').textContent = new Date().getFullYear();
+
+  const rp = new Intl.NumberFormat('id-ID', {style:'currency', currency:'IDR', maximumFractionDigits:0});
+  const num = new Intl.NumberFormat('id-ID', {maximumFractionDigits:2});
+  const profiles = {
+    konservatif:{label:'Konservatif', split:[['Dana darurat / pasar uang',45],['Reksadana pendapatan tetap',30],['Reksadana campuran',15],['Saham / emas / crypto berisiko',10]]},
+    moderat:{label:'Moderat', split:[['Dana darurat / pasar uang',30],['Reksadana pendapatan tetap',25],['Reksadana campuran',25],['Saham / emas / crypto berisiko',20]]},
+    agresif:{label:'Agresif', split:[['Dana darurat / pasar uang',15],['Reksadana pendapatan tetap',20],['Reksadana campuran',25],['Saham / emas / crypto berisiko',40]]}
+  };
+  let activeProfile = 'moderat';
+  document.querySelectorAll('.profile-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.profile-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      activeProfile = btn.dataset.profile;
+      calculateAllocation();
+    });
+  });
+
+  function value(id){ return Number(document.getElementById(id).value) || 0; }
+  function calculateAllocation(){
+    const income = value('income');
+    const expense = value('expense');
+    const months = Number(document.getElementById('months').value) || 6;
+    const sisa = Math.max(0, income - expense);
+    const emergencyTarget = expense * months;
+    const emergencyMonthly = Math.min(sisa * 0.25, emergencyTarget / 36);
+    const investable = Math.max(0, sisa - emergencyMonthly);
+    document.getElementById('allocSisa').textContent = rp.format(sisa);
+    document.getElementById('allocEmergency').textContent = rp.format(emergencyTarget);
+    document.getElementById('allocInvestable').textContent = rp.format(investable);
+    document.getElementById('allocProfile').textContent = profiles[activeProfile].label;
+    document.getElementById('allocSplit').innerHTML = profiles[activeProfile].split.map(([name,pct]) => {
+      const amount = investable * pct / 100;
+      return `<div class="result"><span>${name}</span><b>${pct}% · ${rp.format(amount)}</b></div>`;
+    }).join('');
+  }
+  document.getElementById('calcAllocation').addEventListener('click', calculateAllocation);
+  calculateAllocation();
+
+  function calculateRisk(){
+    const capital = value('capital');
+    const riskPct = value('riskPct') || 1;
+    const entry = value('entry');
+    const stop = value('stop');
+    const target = value('target');
+    const direction = document.getElementById('direction').value;
+    const riskAmount = capital * riskPct / 100;
+    const riskDistance = Math.abs(entry - stop);
+    const targetDistance = Math.abs(target - entry);
+    const validTrade = direction === 'buy' ? (stop < entry && target > entry) : (stop > entry && target < entry);
+    const quantity = riskDistance > 0 ? riskAmount / riskDistance : 0;
+    const rr = riskDistance > 0 ? targetDistance / riskDistance : 0;
+    document.getElementById('riskAmount').textContent = rp.format(riskAmount);
+    document.getElementById('riskDistance').textContent = num.format(riskDistance);
+    document.getElementById('riskSize').textContent = num.format(quantity) + ' unit';
+    document.getElementById('riskRR').textContent = rr.toFixed(2) + ' : 1';
+    document.getElementById('riskLoss').textContent = rp.format(quantity * riskDistance);
+    document.getElementById('riskGain').textContent = rp.format(quantity * targetDistance);
+    let status = 'Cek kembali arah harga';
+    if(validTrade && rr >= 2) status = 'Rasio minimal 2R';
+    else if(validTrade && rr >= 1.5) status = 'Rasio cukup, evaluasi lagi';
+    else if(validTrade) status = 'Rasio tipis; hati-hati';
+    document.getElementById('riskStatus').textContent = status;
+  }
+  document.getElementById('calcRisk').addEventListener('click', calculateRisk);
+  calculateRisk();
+
+  const checks = [...document.querySelectorAll('.trade-check')];
+  function updateChecklist(){
+    const done = checks.filter(c => c.checked).length;
+    document.getElementById('checkProgress').textContent = `Progress: ${done} dari ${checks.length} checklist tercentang.`;
+  }
+  checks.forEach(c => c.addEventListener('change', updateChecklist));
+</script>
+</body>
+</html>
